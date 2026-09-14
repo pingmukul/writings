@@ -4,13 +4,155 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>DataOS and DCAM Maturity</title>
+  <style>
+    :root {
+      --ink: #1f2933;
+      --muted: #52606b;
+      --paper: #f7f4ee;
+      --card: #fffdf9;
+      --line: #e4ddd2;
+      --navy: #1b365d;
+      --teal: #0f6e6a;
+      --teal-soft: #e7f4f3;
+      --gold: #b45309;
+      --gold-soft: #fef3c7;
+      --red: #9b1c1c;
+      --red-soft: #fde8e8;
+      --green: #0f766e;
+      --green-soft: #d1fae5;
+      --blue: #1d4ed8;
+      --blue-soft: #dbeafe;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { font-size: 18px; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(1200px 400px at 50% -80px, #e8f0ef 0%, transparent 60%),
+        var(--paper);
+      font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+      line-height: 1.65;
+    }
+
+    main {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+
+    h1, h2 {
+      font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+      color: var(--navy);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+
+    h1 {
+      font-size: clamp(1.7rem, 3vw, 2.15rem);
+      margin: 0 0 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 3px solid var(--teal);
+    }
+
+    h2 {
+      font-size: 1.2rem;
+      margin: 2.4rem 0 0.85rem;
+      padding-left: 0.7rem;
+      border-left: 4px solid var(--teal);
+    }
+
+    p { margin: 0 0 1rem; }
+
+    .lede {
+      background: var(--teal-soft);
+      border: 1px solid #cde7e5;
+      border-radius: 10px;
+      padding: 1rem 1.15rem;
+      font-size: 1.05rem;
+      color: var(--navy);
+    }
+
+    ul {
+      margin: 0 0 1.15rem;
+      padding-left: 1.2rem;
+    }
+
+    li { margin: 0.25rem 0; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 0.4rem 0 1.4rem;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      overflow: hidden;
+      font-family: "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    th, td {
+      text-align: left;
+      vertical-align: top;
+      padding: 0.7rem 0.8rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    th {
+      background: var(--navy);
+      color: #f8fafc;
+      font-weight: 650;
+    }
+
+    tbody tr:nth-child(even) { background: #faf7f2; }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: #eef6f5; }
+
+    .badge {
+      display: inline-block;
+      padding: 0.12rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .badge-strong { background: var(--green-soft); color: var(--green); }
+    .badge-weak { background: var(--gold-soft); color: var(--gold); }
+    .badge-false { background: var(--red-soft); color: var(--red); }
+    .badge-conditional { background: var(--blue-soft); color: var(--blue); }
+
+    footer {
+      margin-top: 2.5rem;
+      padding: 1.1rem 1.15rem;
+      background: #efeae2;
+      border-top: 1px solid var(--line);
+      border-radius: 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    footer p { margin-bottom: 0.4rem; }
+    footer ul { margin-bottom: 0; }
+
+    @media (max-width: 720px) {
+      html { font-size: 16px; }
+      table { display: block; overflow-x: auto; }
+    }
+  </style>
 </head>
 
 <body>
 <main>
   <h1>DataOS and DCAM Maturity: What the Platform Can and Cannot Improve</h1>
 
-  <p>
+  <p class="lede">
     DataOS can help with DCAM maturity. It cannot raise a DCAM score on its own.
   </p>
 
@@ -230,27 +372,27 @@
     <tbody>
       <tr>
         <td>DataOS can provide evidence for selected DCAM-related capabilities.</td>
-        <td>Strong</td>
+        <td><span class="badge badge-strong">Strong</span></td>
         <td>Especially metadata, quality, access, lineage, operations, and usage.</td>
       </tr>
       <tr>
         <td>DataOS can speed up remediation of some DCAM gaps.</td>
-        <td>Strong</td>
+        <td><span class="badge badge-strong">Strong</span></td>
         <td>True when the gap is tooling, repeatability, or evidence collection.</td>
       </tr>
       <tr>
         <td>DataOS can raise the enterprise DCAM score by itself.</td>
-        <td>Weak</td>
+        <td><span class="badge badge-weak">Weak</span></td>
         <td>DCAM depends on adoption, policy, funding, stewardship, and coverage.</td>
       </tr>
       <tr>
         <td>DataOS replaces a DCAM assessment.</td>
-        <td>False</td>
+        <td><span class="badge badge-false">False</span></td>
         <td>It is not the DCAM framework and not an EDM Association assessment.</td>
       </tr>
       <tr>
         <td>DataOS can support AI-readiness work connected to DCAM v3.</td>
-        <td>Conditional</td>
+        <td><span class="badge badge-conditional">Conditional</span></td>
         <td>Depends on trusted data product coverage, semantic models, and governance discipline.</td>
       </tr>
     </tbody>
